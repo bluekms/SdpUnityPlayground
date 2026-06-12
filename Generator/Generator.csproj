@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- 유니티(2021.3)와 같은 C# 9 로 컴파일해, 사용자 소스가 유니티에서도
+         컴파일된다는 것을 생성 시점에 함께 보증한다. -->
+    <LangVersion>9.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 유니티 쪽 소스가 단일 진실 — 링크로 컴파일해 SG 를 돌린다. -->
+    <Compile Include="..\Assets\Sdp\StaticData\**\*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Sdp">
+      <HintPath>libs\Sdp.dll</HintPath>
+    </Reference>
+    <Analyzer Include="libs\Sdp.SourceGenerator.dll" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="9.0.7" />
+  </ItemGroup>
+
+</Project>
