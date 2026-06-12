@@ -17,6 +17,6 @@ namespace SdpUnityPlayground.StaticData
     [StaticDataRecord("Excel", "Student")]
     public sealed partial record StudentRecord(
         [Key] int Id,
-        [ForeignKey("Schools", "Id")] int SchoolId,
+        [ForeignKey("SchoolTable", "Id")] int SchoolId,
         string Name);
 }

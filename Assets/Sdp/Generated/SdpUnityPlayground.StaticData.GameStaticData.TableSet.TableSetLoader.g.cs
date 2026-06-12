@@ -12,8 +12,8 @@ namespace SdpUnityPlayground.StaticData
                 global::System.Collections.Generic.List<string>? disabledTables,
                 global::Microsoft.Extensions.Logging.ILogger logger)
             {
-                var __t0 = global::Sdp.Manager.TableSetLoaderHelper.LoadTableOrSkipAsync<global::SdpUnityPlayground.StaticData.SchoolTable>(csvDir, disabledTables, "Schools", logger, global::SdpUnityPlayground.StaticData.SchoolTable.LoadAsync);
-                var __t1 = global::Sdp.Manager.TableSetLoaderHelper.LoadTableOrSkipAsync<global::SdpUnityPlayground.StaticData.StudentTable>(csvDir, disabledTables, "Students", logger, global::SdpUnityPlayground.StaticData.StudentTable.LoadAsync);
+                var __t0 = global::Sdp.Manager.TableSetLoaderHelper.LoadTableOrSkipAsync<global::SdpUnityPlayground.StaticData.SchoolTable>(csvDir, disabledTables, "SchoolTable", logger, global::SdpUnityPlayground.StaticData.SchoolTable.LoadAsync);
+                var __t1 = global::Sdp.Manager.TableSetLoaderHelper.LoadTableOrSkipAsync<global::SdpUnityPlayground.StaticData.StudentTable>(csvDir, disabledTables, "StudentTable", logger, global::SdpUnityPlayground.StaticData.StudentTable.LoadAsync);
 
                 try
                 {
@@ -41,13 +41,13 @@ namespace SdpUnityPlayground.StaticData
             {
                 var __errors = new global::System.Collections.Generic.List<global::System.Exception>();
 
-                if (tableSet.Students is not null)
+                if (tableSet.StudentTable is not null)
                 {
                     global::System.Collections.Generic.HashSet<int>? __fkSet0 = null;
-                    if (tableSet.Schools is not null)
+                    if (tableSet.SchoolTable is not null)
                     {
                         __fkSet0 = new global::System.Collections.Generic.HashSet<int>();
-                        foreach (var __t in tableSet.Schools.Records)
+                        foreach (var __t in tableSet.SchoolTable.Records)
                         {
                             __fkSet0.Add(__t.Id);
                         }
@@ -58,10 +58,10 @@ namespace SdpUnityPlayground.StaticData
                     if (__fkSet0 is null)
                     {
                         __fkMissingReported0 = true;
-                        __errors.Add(global::Sdp.Manager.TableSetLoaderHelper.FkTargetNotLoadedError("StudentRecord.SchoolId", "Schools"));
+                        __errors.Add(global::Sdp.Manager.TableSetLoaderHelper.FkTargetNotLoadedError("StudentRecord.SchoolId", "SchoolTable"));
                     }
 
-                    foreach (var __r in tableSet.Students.Records)
+                    foreach (var __r in tableSet.StudentTable.Records)
                     {
                         {
                             var __v = __r.SchoolId;
@@ -82,14 +82,14 @@ namespace SdpUnityPlayground.StaticData
                                     if (!__fkMissingReported0)
                                     {
                                         __fkMissingReported0 = true;
-                                        __errors.Add(global::Sdp.Manager.TableSetLoaderHelper.FkTargetNotLoadedError("StudentRecord.SchoolId", "Schools"));
+                                        __errors.Add(global::Sdp.Manager.TableSetLoaderHelper.FkTargetNotLoadedError("StudentRecord.SchoolId", "SchoolTable"));
                                     }
                                 }
                                 else
                                 {
                                     __errors.Add(global::Sdp.Manager.TableSetLoaderHelper.FkValueNotFoundError(
                                         global::System.FormattableString.Invariant($"StudentRecord[Id={__r.Id}]"), "SchoolId",
-                                        global::System.FormattableString.Invariant($"{__v}"), "Schools.Id"));
+                                        global::System.FormattableString.Invariant($"{__v}"), "SchoolTable.Id"));
                                 }
                             }
                         }

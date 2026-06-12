@@ -12,6 +12,6 @@ namespace SdpUnityPlayground.StaticData
         {
         }
 
-        public sealed partial record TableSet(SchoolTable? Schools, StudentTable? Students);
+        public sealed partial record TableSet(SchoolTable? SchoolTable, StudentTable? StudentTable);
     }
 }

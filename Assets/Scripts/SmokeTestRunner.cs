@@ -36,7 +36,7 @@ namespace SdpUnityPlayground
             var sb = new StringBuilder();
 
             sb.AppendLine("=== Excel.School ===");
-            foreach (var school in tables.Schools!.Records)
+            foreach (var school in tables.SchoolTable!.Records)
             {
                 sb.Append("School { Id = ").Append(school.Id)
                     .Append(", Name = ").Append(school.Name)
@@ -46,14 +46,14 @@ namespace SdpUnityPlayground
 
             sb.AppendLine();
             sb.AppendLine("=== Excel.Student ===");
-            foreach (var student in tables.Students!.Records)
+            foreach (var student in tables.StudentTable!.Records)
             {
                 sb.Append(student).AppendLine();
             }
 
             sb.AppendLine();
-            sb.Append("OK Schools=").Append(tables.Schools!.Records.Length)
-                .Append(" Students=").Append(tables.Students!.Records.Length);
+            sb.Append("OK Schools=").Append(tables.SchoolTable!.Records.Length)
+                .Append(" Students=").Append(tables.StudentTable!.Records.Length);
 
             return sb.ToString();
         }
