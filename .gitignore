@@ -1,0 +1,29 @@
+# Unity
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# Unity가 루트에 생성하는 IDE 솔루션/프로젝트 (Generator/는 영향 없음)
+/*.csproj
+/*.sln
+/*.user
+
+# IDE
+.vs/
+.idea/
+.vsconfig
+
+# Generator 빌드 산출물
+Generator/bin/
+Generator/obj/
+
+# 크래시 리포트 등
+sysinfo.txt
+*.stackdump
+crashlytics-build.properties
