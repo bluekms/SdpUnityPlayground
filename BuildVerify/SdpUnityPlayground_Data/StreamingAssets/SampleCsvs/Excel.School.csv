@@ -1,0 +1,4 @@
+Id,Name,Address.City,Address.Detail,Grades[0],Grades[1],Scores[0].Subject,Scores[0].Point,Scores[1].Subject,Scores[1].Point
+1,Seoul National University,Seoul,1 Gwanak-ro,1,2,100,90,200,80
+2,Harvard University,Boston,Massachusetts Avenue,1,2,100,95,200,70
+3,University of Tokyo,Tokyo,7-3-1 Hongo,1,2,100,60,200,85

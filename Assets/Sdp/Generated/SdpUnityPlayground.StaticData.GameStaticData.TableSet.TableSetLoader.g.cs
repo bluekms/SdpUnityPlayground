@@ -12,8 +12,8 @@ namespace SdpUnityPlayground.StaticData
                 global::System.Collections.Generic.List<string>? disabledTables,
                 global::Microsoft.Extensions.Logging.ILogger logger)
             {
-                var __t0 = global::Sdp.Manager.TableSetLoaderHelper.LoadTableOrSkipAsync<global::SdpUnityPlayground.StaticData.SchoolTable>(csvDir, disabledTables, "SchoolTable", logger, global::SdpUnityPlayground.StaticData.SchoolTable.LoadAsync);
-                var __t1 = global::Sdp.Manager.TableSetLoaderHelper.LoadTableOrSkipAsync<global::SdpUnityPlayground.StaticData.StudentTable>(csvDir, disabledTables, "StudentTable", logger, global::SdpUnityPlayground.StaticData.StudentTable.LoadAsync);
+                var __t0 = global::Sdp.Manager.TableSetLoaderHelper.LoadTableOrSkipAsync<global::SdpUnityPlayground.StaticData.SchoolTable>(csvDir, "SchoolTable", disabledTables, global::SdpUnityPlayground.StaticData.SchoolTable.LoadAsync, logger);
+                var __t1 = global::Sdp.Manager.TableSetLoaderHelper.LoadTableOrSkipAsync<global::SdpUnityPlayground.StaticData.StudentTable>(csvDir, "StudentTable", disabledTables, global::SdpUnityPlayground.StaticData.StudentTable.LoadAsync, logger);
 
                 try
                 {

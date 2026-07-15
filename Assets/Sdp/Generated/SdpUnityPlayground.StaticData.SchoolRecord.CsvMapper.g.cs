@@ -13,7 +13,8 @@ namespace SdpUnityPlayground.StaticData
                 Id: int.Parse(values[headers["Id"]], global::System.Globalization.NumberStyles.Integer, global::System.Globalization.CultureInfo.InvariantCulture),
                 Name: values[headers["Name"]],
                 Address: __MapNested_1_Address(headers, values, "Address"),
-                Grades: __MapArray_Grades(headers, values, string.Empty)
+                Grades: __MapArray_Grades(headers, values, string.Empty),
+                Scores: __MapDict_Scores(headers, values, string.Empty)
             );
         }
 
@@ -54,6 +55,32 @@ namespace SdpUnityPlayground.StaticData
                 builder.Add(int.Parse(values[headers[__ek]], global::System.Globalization.NumberStyles.Integer, global::System.Globalization.CultureInfo.InvariantCulture));
             }
             return builder.ToImmutable();
+        }
+
+        private static global::SdpUnityPlayground.StaticData.SubjectScore __MapNested_2_SubjectScore(
+            global::Sdp.Csv.CsvHeaderIndex headers,
+            string[] values,
+            string basePath)
+        {
+            return new global::SdpUnityPlayground.StaticData.SubjectScore(
+                Subject: int.Parse(values[headers[basePath + "." + "Subject"]], global::System.Globalization.NumberStyles.Integer, global::System.Globalization.CultureInfo.InvariantCulture),
+                Point: int.Parse(values[headers[basePath + "." + "Point"]], global::System.Globalization.NumberStyles.Integer, global::System.Globalization.CultureInfo.InvariantCulture)
+            );
+        }
+
+        private static global::System.Collections.Frozen.FrozenDictionary<int, global::SdpUnityPlayground.StaticData.SubjectScore> __MapDict_Scores(
+            global::Sdp.Csv.CsvHeaderIndex headers,
+            string[] values,
+            string basePath)
+        {
+            var dict = new global::System.Collections.Generic.Dictionary<int, global::SdpUnityPlayground.StaticData.SubjectScore>(2);
+            var __k0 = basePath.Length == 0 ? "Scores[0]" : basePath + "." + "Scores[0]";
+            var __v0 = __MapNested_2_SubjectScore(headers, values, __k0);
+            if (!dict.TryAdd(__v0.Subject, __v0)) throw new global::System.ArgumentException(global::System.FormattableString.Invariant($"Duplicate key {__v0.Subject} in dict 'Scores'."));
+            var __k1 = basePath.Length == 0 ? "Scores[1]" : basePath + "." + "Scores[1]";
+            var __v1 = __MapNested_2_SubjectScore(headers, values, __k1);
+            if (!dict.TryAdd(__v1.Subject, __v1)) throw new global::System.ArgumentException(global::System.FormattableString.Invariant($"Duplicate key {__v1.Subject} in dict 'Scores'."));
+            return global::System.Collections.Frozen.FrozenDictionary.ToFrozenDictionary(dict);
         }
     }
 }
