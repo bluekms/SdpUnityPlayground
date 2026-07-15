@@ -73,6 +73,15 @@ namespace SdpUnityPlayground.StaticData
             string[] values,
             string basePath)
         {
+            var __prefix = (basePath.Length == 0 ? "Scores" : basePath + "." + "Scores") + "[";
+            foreach (var __h in headers.ColumnNames)
+            {
+                if (!__h.StartsWith(__prefix, global::System.StringComparison.Ordinal)) { continue; }
+                var __close = __h.IndexOf(']', __prefix.Length);
+                if (__close < 0) { continue; }
+                if (int.TryParse(__h.Substring(__prefix.Length, __close - __prefix.Length), global::System.Globalization.NumberStyles.None, global::System.Globalization.CultureInfo.InvariantCulture, out var __idx) && __idx >= 2) throw new global::System.ArgumentException(global::System.FormattableString.Invariant($"Column '{__h}' exceeds declared length 2 in collection 'Scores'."));
+            }
+
             var dict = new global::System.Collections.Generic.Dictionary<int, global::SdpUnityPlayground.StaticData.SubjectScore>(2);
             var __k0 = basePath.Length == 0 ? "Scores[0]" : basePath + "." + "Scores[0]";
             var __v0 = __MapNested_2_SubjectScore(headers, values, __k0);
