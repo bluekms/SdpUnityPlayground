@@ -3,13 +3,18 @@
 $ErrorActionPreference = "Stop"
 Push-Location $PSScriptRoot
 try {
-    dotnet build Generator.csproj -c Release --nologo
+    $source = "obj/Release/net10.0/generated/Sdp.SourceGenerator/Sdp.SourceGenerator.SdpIncrementalGenerator"
+    $destination = "../Assets/Sdp/Generated"
+
+    # 지운 레코드의 생성물이 obj 에 남아 함께 복사되지 않게 먼저 비운다.
+    if (Test-Path $source) {
+        Remove-Item -Recurse -Force $source
+    }
+
+    dotnet build Generator.csproj -c Release --nologo --no-incremental
     if ($LASTEXITCODE -ne 0) {
         throw "Generator build failed."
     }
-
-    $source = "obj/Release/net10.0/generated/Sdp.SourceGenerator/Sdp.SourceGenerator.SdpIncrementalGenerator"
-    $destination = "../Assets/Sdp/Generated"
 
     # 생성물은 git 에 올리지 않으므로 처음 받은 저장소에는 폴더가 없다.
     New-Item -ItemType Directory -Force -Path $destination | Out-Null
