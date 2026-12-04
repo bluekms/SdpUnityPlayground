@@ -23,6 +23,10 @@
 Generator/bin/
 Generator/obj/
 
+# SG 생성물 (Generator/update-generated.ps1 로 다시 만든다)
+/Assets/Sdp/Generated/
+/Assets/Sdp/Generated.meta
+
 # 크래시 리포트 등
 sysinfo.txt
 *.stackdump

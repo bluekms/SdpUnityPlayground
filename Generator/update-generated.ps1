@@ -11,6 +11,8 @@ try {
     $source = "obj/Release/net10.0/generated/Sdp.SourceGenerator/Sdp.SourceGenerator.SdpIncrementalGenerator"
     $destination = "../Assets/Sdp/Generated"
 
+    # 생성물은 git 에 올리지 않으므로 처음 받은 저장소에는 폴더가 없다.
+    New-Item -ItemType Directory -Force -Path $destination | Out-Null
     Get-ChildItem -Path $destination -Filter *.cs -ErrorAction SilentlyContinue | Remove-Item
     Copy-Item -Path "$source/*.cs" -Destination $destination
     Get-ChildItem -Path $destination -Filter *.cs | ForEach-Object { Write-Host "copied: $($_.Name)" }
