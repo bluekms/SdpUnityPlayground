@@ -9,19 +9,17 @@ namespace SdpUnityPlayground.StaticData
         {
             internal static async global::System.Threading.Tasks.Task<global::SdpUnityPlayground.StaticData.GameStaticData.TableSet> LoadAsync(
                 string csvDir,
-                global::System.Collections.Generic.List<string>? disabledTables,
                 global::Microsoft.Extensions.Logging.ILogger logger)
             {
-                var __t0 = global::Sdp.Manager.TableSetLoaderHelper.LoadTableOrSkipAsync<global::SdpUnityPlayground.StaticData.SchoolTable>(csvDir, "SchoolTable", disabledTables, global::SdpUnityPlayground.StaticData.SchoolTable.LoadAsync, logger);
-                var __t1 = global::Sdp.Manager.TableSetLoaderHelper.LoadTableOrSkipAsync<global::SdpUnityPlayground.StaticData.StudentTable>(csvDir, "StudentTable", disabledTables, global::SdpUnityPlayground.StaticData.StudentTable.LoadAsync, logger);
+                var __t0 = global::Sdp.Manager.TableSetLoaderHelper.LoadTableAsync<global::SdpUnityPlayground.StaticData.SchoolTable>(csvDir, "SchoolTable", global::SdpUnityPlayground.StaticData.SchoolTable.LoadAsync, logger);
+                var __t1 = global::Sdp.Manager.TableSetLoaderHelper.LoadTableAsync<global::SdpUnityPlayground.StaticData.StudentTable>(csvDir, "StudentTable", global::SdpUnityPlayground.StaticData.StudentTable.LoadAsync, logger);
 
                 try
                 {
-                    await global::System.Threading.Tasks.Task.WhenAll(__t0, __t1);
+                    await global::System.Threading.Tasks.Task.WhenAll(__t0, __t1).ConfigureAwait(false);
                 }
                 catch (global::System.Exception)
                 {
-                    // Each task's final state is inspected below.
                 }
 
                 var __errors = new global::System.Collections.Generic.List<global::System.Exception>();
@@ -34,63 +32,31 @@ namespace SdpUnityPlayground.StaticData
                     throw new global::System.AggregateException(global::Sdp.Manager.TableSetLoaderHelper.TablesFailedToLoadMessage, __errors);
                 }
 
-                return new global::SdpUnityPlayground.StaticData.GameStaticData.TableSet(__t0.Result!, __t1.Result!);
+                return new global::SdpUnityPlayground.StaticData.GameStaticData.TableSet(__t0.Result, __t1.Result);
             }
 
             internal static void ValidateForeignKeys(global::SdpUnityPlayground.StaticData.GameStaticData.TableSet tableSet)
             {
                 var __errors = new global::System.Collections.Generic.List<global::System.Exception>();
 
-                if (tableSet.StudentTable is not null)
                 {
-                    global::System.Collections.Generic.HashSet<int>? __fkSet0 = null;
-                    if (tableSet.SchoolTable is not null)
+                    var __records = tableSet.StudentTable.Records;
+                    var __fkSet0 = new global::System.Collections.Generic.HashSet<int>();
+                    foreach (var __t in tableSet.SchoolTable.Records)
                     {
-                        __fkSet0 = new global::System.Collections.Generic.HashSet<int>();
-                        foreach (var __t in tableSet.SchoolTable.Records)
-                        {
-                            __fkSet0.Add(__t.Id);
-                        }
+                        __fkSet0.Add(__t.Id);
                     }
 
-                    var __fkMissingReported0 = false;
 
-                    if (__fkSet0 is null)
-                    {
-                        __fkMissingReported0 = true;
-                        __errors.Add(global::Sdp.Manager.TableSetLoaderHelper.FkTargetNotLoadedError("StudentRecord.SchoolId", "SchoolTable"));
-                    }
-
-                    foreach (var __r in tableSet.StudentTable.Records)
+                    foreach (var __r in __records)
                     {
                         {
                             var __v = __r.SchoolId;
-                            var __ok = false;
-                            var __targetLoaded = false;
-                            if (__fkSet0 is not null)
+                            if (!__fkSet0.Contains(__v))
                             {
-                                __targetLoaded = true;
-                                if (!__ok && __fkSet0.Contains(__v))
-                                {
-                                    __ok = true;
-                                }
-                            }
-                            if (!__ok)
-                            {
-                                if (!__targetLoaded)
-                                {
-                                    if (!__fkMissingReported0)
-                                    {
-                                        __fkMissingReported0 = true;
-                                        __errors.Add(global::Sdp.Manager.TableSetLoaderHelper.FkTargetNotLoadedError("StudentRecord.SchoolId", "SchoolTable"));
-                                    }
-                                }
-                                else
-                                {
-                                    __errors.Add(global::Sdp.Manager.TableSetLoaderHelper.FkValueNotFoundError(
-                                        global::System.FormattableString.Invariant($"StudentRecord[Id={__r.Id}]"), "SchoolId",
-                                        global::System.FormattableString.Invariant($"{__v}"), "SchoolTable.Id"));
-                                }
+                                __errors.Add(global::Sdp.Manager.TableSetLoaderHelper.FkValueNotFoundError(
+                                    new global::Sdp.Csv.CsvSource("Excel", "Student"), global::System.FormattableString.Invariant($"StudentRecord[Id={__r.Id}]"), "SchoolId",
+                                    global::System.FormattableString.Invariant($"{__v}"), "SchoolTable.Id"));
                             }
                         }
                     }

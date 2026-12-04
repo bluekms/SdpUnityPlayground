@@ -10,10 +10,18 @@ namespace SdpUnityPlayground.StaticData
             string[] values)
         {
             return new global::SdpUnityPlayground.StaticData.StudentRecord(
-                Id: int.Parse(values[headers["Id"]], global::System.Globalization.NumberStyles.Integer, global::System.Globalization.CultureInfo.InvariantCulture),
-                SchoolId: int.Parse(values[headers["SchoolId"]], global::System.Globalization.NumberStyles.Integer, global::System.Globalization.CultureInfo.InvariantCulture),
+                Id: global::Sdp.Csv.CsvMapperHelper.ParseInt32(values[headers["Id"]], "Id"),
+                SchoolId: global::Sdp.Csv.CsvMapperHelper.ParseInt32(values[headers["SchoolId"]], "SchoolId"),
                 Name: values[headers["Name"]]
             );
         }
+
+        internal static bool IsEmptyCsvRow(global::Sdp.Csv.CsvHeaderIndex headers, string[] values)
+        {
+            return global::Sdp.Csv.CsvLoader.IsEmptyRow(headers, values, __csvColumns, __csvColumnPrefixes);
+        }
+
+        private static readonly string[] __csvColumns = new string[] { "Id", "SchoolId", "Name" };
+        private static readonly string[] __csvColumnPrefixes = new string[] {  };
     }
 }

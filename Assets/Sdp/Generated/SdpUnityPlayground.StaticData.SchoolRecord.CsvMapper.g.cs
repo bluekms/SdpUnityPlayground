@@ -10,13 +10,21 @@ namespace SdpUnityPlayground.StaticData
             string[] values)
         {
             return new global::SdpUnityPlayground.StaticData.SchoolRecord(
-                Id: int.Parse(values[headers["Id"]], global::System.Globalization.NumberStyles.Integer, global::System.Globalization.CultureInfo.InvariantCulture),
+                Id: global::Sdp.Csv.CsvMapperHelper.ParseInt32(values[headers["Id"]], "Id"),
                 Name: values[headers["Name"]],
                 Address: __MapNested_1_Address(headers, values, "Address"),
                 Grades: __MapArray_Grades(headers, values, string.Empty),
                 Scores: __MapDict_Scores(headers, values, string.Empty)
             );
         }
+
+        internal static bool IsEmptyCsvRow(global::Sdp.Csv.CsvHeaderIndex headers, string[] values)
+        {
+            return global::Sdp.Csv.CsvLoader.IsEmptyRow(headers, values, __csvColumns, __csvColumnPrefixes);
+        }
+
+        private static readonly string[] __csvColumns = new string[] { "Id", "Name", "Address.City", "Address.Detail" };
+        private static readonly string[] __csvColumnPrefixes = new string[] { "Grades[", "Scores[" };
 
         private static global::SdpUnityPlayground.StaticData.Address __MapNested_1_Address(
             global::Sdp.Csv.CsvHeaderIndex headers,
@@ -49,10 +57,10 @@ namespace SdpUnityPlayground.StaticData
 
             for (var __i = 0; __i < __indices.Count; __i++)
             {
-                if (!__indices.Contains(__i)) throw new global::System.ArgumentException(global::System.FormattableString.Invariant($"Non-contiguous index {__i} (max found index {__max}) in collection 'Grades'."));
+                if (!__indices.Contains(__i)) throw global::Sdp.Csv.CsvMapperHelper.NonContiguousIndex(__i, __max, __base);
                 var __ek = __base + "[" + __i.ToString(global::System.Globalization.CultureInfo.InvariantCulture) + "]";
 
-                builder.Add(int.Parse(values[headers[__ek]], global::System.Globalization.NumberStyles.Integer, global::System.Globalization.CultureInfo.InvariantCulture));
+                builder.Add(global::Sdp.Csv.CsvMapperHelper.ParseInt32(values[headers[__ek]], __ek));
             }
             return builder.ToImmutable();
         }
@@ -63,8 +71,8 @@ namespace SdpUnityPlayground.StaticData
             string basePath)
         {
             return new global::SdpUnityPlayground.StaticData.SubjectScore(
-                Subject: int.Parse(values[headers[basePath + "." + "Subject"]], global::System.Globalization.NumberStyles.Integer, global::System.Globalization.CultureInfo.InvariantCulture),
-                Point: int.Parse(values[headers[basePath + "." + "Point"]], global::System.Globalization.NumberStyles.Integer, global::System.Globalization.CultureInfo.InvariantCulture)
+                Subject: global::Sdp.Csv.CsvMapperHelper.ParseInt32(values[headers[basePath + "." + "Subject"]], basePath + "." + "Subject"),
+                Point: global::Sdp.Csv.CsvMapperHelper.ParseInt32(values[headers[basePath + "." + "Point"]], basePath + "." + "Point")
             );
         }
 
@@ -73,22 +81,23 @@ namespace SdpUnityPlayground.StaticData
             string[] values,
             string basePath)
         {
-            var __prefix = (basePath.Length == 0 ? "Scores" : basePath + "." + "Scores") + "[";
+            var __base = basePath.Length == 0 ? "Scores" : basePath + "." + "Scores";
+            var __prefix = __base + "[";
             foreach (var __h in headers.ColumnNames)
             {
                 if (!__h.StartsWith(__prefix, global::System.StringComparison.Ordinal)) { continue; }
                 var __close = __h.IndexOf(']', __prefix.Length);
                 if (__close < 0) { continue; }
-                if (int.TryParse(__h.Substring(__prefix.Length, __close - __prefix.Length), global::System.Globalization.NumberStyles.None, global::System.Globalization.CultureInfo.InvariantCulture, out var __idx) && __idx >= 2) throw new global::System.ArgumentException(global::System.FormattableString.Invariant($"Column '{__h}' exceeds declared length 2 in collection 'Scores'."));
+                if (int.TryParse(__h.Substring(__prefix.Length, __close - __prefix.Length), global::System.Globalization.NumberStyles.None, global::System.Globalization.CultureInfo.InvariantCulture, out var __idx) && __idx >= 2) throw global::Sdp.Csv.CsvMapperHelper.ColumnExceedsLength(__h, 2, __base);
             }
 
             var dict = new global::System.Collections.Generic.Dictionary<int, global::SdpUnityPlayground.StaticData.SubjectScore>(2);
             var __k0 = basePath.Length == 0 ? "Scores[0]" : basePath + "." + "Scores[0]";
             var __v0 = __MapNested_2_SubjectScore(headers, values, __k0);
-            if (!dict.TryAdd(__v0.Subject, __v0)) throw new global::System.ArgumentException(global::System.FormattableString.Invariant($"Duplicate key {__v0.Subject} in dict 'Scores'."));
+            if (!dict.TryAdd(__v0.Subject, __v0)) throw global::Sdp.Csv.CsvMapperHelper.DuplicateDictionaryKey(__v0.Subject, __base);
             var __k1 = basePath.Length == 0 ? "Scores[1]" : basePath + "." + "Scores[1]";
             var __v1 = __MapNested_2_SubjectScore(headers, values, __k1);
-            if (!dict.TryAdd(__v1.Subject, __v1)) throw new global::System.ArgumentException(global::System.FormattableString.Invariant($"Duplicate key {__v1.Subject} in dict 'Scores'."));
+            if (!dict.TryAdd(__v1.Subject, __v1)) throw global::Sdp.Csv.CsvMapperHelper.DuplicateDictionaryKey(__v1.Subject, __base);
             return global::System.Collections.Frozen.FrozenDictionary.ToFrozenDictionary(dict);
         }
     }

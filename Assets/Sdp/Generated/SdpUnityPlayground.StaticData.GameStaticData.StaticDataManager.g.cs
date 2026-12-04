@@ -7,10 +7,9 @@ namespace SdpUnityPlayground.StaticData
     {
         protected override global::System.Threading.Tasks.Task<global::SdpUnityPlayground.StaticData.GameStaticData.TableSet> LoadTableSetAsync(
             string csvDir,
-            global::System.Collections.Generic.List<string>? disabledTables,
             global::Microsoft.Extensions.Logging.ILogger logger)
         {
-            return global::SdpUnityPlayground.StaticData.GameStaticData.TableSet.LoadAsync(csvDir, disabledTables, logger);
+            return global::SdpUnityPlayground.StaticData.GameStaticData.TableSet.LoadAsync(csvDir, logger);
         }
 
         protected override void ValidateForeignKeys(global::SdpUnityPlayground.StaticData.GameStaticData.TableSet tableSet)
