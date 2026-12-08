@@ -58,8 +58,10 @@ Assets/
 │  ├─ StaticData/     주제별(Rpg, School, Science) 레코드·테이블·매니저·뷰 (C# 9)
 │  └─ Generated/      SG가 생성한 코드 (Generator에서 복사됨, git 미추적)
 ├─ Scripts/
-│  ├─ ObjectViewer         아무 객체나 접을 수 있는 트리로 보여 주는 UI Toolkit 뷰어
-│  └─ ScenarioViewerRunner 세 주제를 로드해 테이블과 뷰를 뷰어에 올림
+│  ├─ ObjectViewer          아무 객체나 접을 수 있는 트리로 보여 주는 UI Toolkit 뷰어
+│  ├─ ScenarioViewer        두 러너가 함께 쓰는 화면 구성 (뷰어 생성, 세 주제 올리기)
+│  ├─ CsvFolderRunner       세 주제를 폴더 경로로 로드 (File 로 읽음)
+│  └─ StreamingAssetsRunner 세 주제를 UnityWebRequest 로 읽어 로드
 ├─ Resources/         뷰어가 쓰는 UI Toolkit 기본 테마
 └─ StreamingAssets/
    └─ Csv/            주제별 CSV (update-csv.ps1 이 만듦)
@@ -86,7 +88,21 @@ cd Generator
 Sdp 라이브러리 자체가 갱신됐다면 `Assets/Sdp/Plugins/Sdp.dll`(netstandard2.1 빌드)과
 `Generator/libs/`의 dll 두 개를 교체한 뒤 위 스크립트를 다시 실행합니다.
 
+## 두 가지 로드 방법
+
+| 씬 | 러너 | 읽는 방법 | 쓸 수 있는 곳 |
+|---|---|---|---|
+| `CsvFolderRunnerScene` | `CsvFolderRunner` | `LoadAsync(폴더 경로)`. Sdp 가 `File` 로 읽는다 | CSV 가 파일로 있는 플랫폼 (PC, iOS) |
+| `StreamingAssetsScene` | `StreamingAssetsRunner` | `LoadAsync(파일 이름을 받아 내용을 돌려주는 델리게이트)`. `UnityWebRequest` 로 읽는다 | 모든 플랫폼. 안드로이드의 StreamingAssets(APK 안이라 `File` 로 읽을 수 없다)와 서버에 있는 CSV 도 읽는다 |
+
+`StreamingAssetsRunner` 는 내려받기를 메인 스레드에서 하고, 내려받기가 끝난 뒤의 일은 스레드 풀로 넘깁니다(`TaskCompletionSource` 의 `RunContinuationsAsynchronously`).
+Sdp 는 델리게이트의 Task 가 끝난 뒤 이어지는 스레드에서 파싱과 검증을 하므로 메인 스레드가 멈추지 않고 테이블끼리 병렬로 돕니다.
+스레드가 없는 WebGL 에서는 이 옵션을 빼고 메인 스레드에서 이어 가게 둡니다.
+
+> **읽는 주소는 임시입니다.** `StreamingAssetsRunner` 는 지금 빌드에 함께 들어간 `StreamingAssets/Csv` 를 가리킵니다. 이 프로젝트는 이대로 동작합니다.
+> 실제 프로젝트에서는 CSV 를 내려받을 서버 주소로 바꿔야 합니다. 코드에도 같은 표시가 있습니다.
+
 ## 실행
 
-- 에디터: `Assets/Scenes/SampleScene` 열고 Play — 왼쪽 목록에서 테이블이나 뷰를 고르면 오른쪽에 모든 행이 나옵니다. 행, 중첩 레코드, 배열은 눌러서 펼치고 접습니다.
+- 에디터: `Assets/Scenes/CsvFolderRunnerScene` 이나 `Assets/Scenes/StreamingAssetsScene` 을 열고 Play — 왼쪽 목록에서 테이블이나 뷰를 고르면 오른쪽에 모든 행이 나옵니다. 행, 중첩 레코드, 배열은 눌러서 펼치고 접습니다.
 - 빌드: File → Build Settings → Build (IL2CPP·Stripping High가 이미 설정돼 있음) → 실행 파일에서 동일 출력 확인.
