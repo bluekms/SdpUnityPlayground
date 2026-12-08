@@ -7,6 +7,7 @@ Sdp(StaticDataPipeline) 정적 데이터 라이브러리의 **유니티 IL2CPP �
 | 항목 | 값 |
 |---|---|
 | Unity | 2021.3.56f2 (C# 9, .NET Standard 2.1) |
+| Sdp | v2.0.0 |
 | Scripting Backend | **IL2CPP** |
 | Managed Stripping Level | **High** (link.xml 없음) |
 | 결과 | CSV 로드 → 매핑 → FK 검증 → 조회 전 경로 **동작 확인** |
@@ -85,8 +86,15 @@ cd Generator
 ./update-csv.ps1 -SdpRoot D:\path\Sdp   # 다른 곳에 있을 때
 ```
 
-Sdp 라이브러리 자체가 갱신됐다면 `Assets/Sdp/Plugins/Sdp.dll`(netstandard2.1 빌드)과
-`Generator/libs/`의 dll 두 개를 교체한 뒤 위 스크립트를 다시 실행합니다.
+Sdp 라이브러리 자체가 갱신됐다면 [Releases](https://github.com/bluekms/StaticDataPipeline/releases) 에서 `Sdp-v<버전>.zip` 을 받아 아래처럼 교체한 뒤 `./update-generated.ps1` 을 다시 실행합니다.
+
+| zip 안의 파일 | 넣는 곳 |
+|---|---|
+| `netstandard2.1/Sdp.dll` | `Assets/Sdp/Plugins/Sdp.dll`, `Generator/libs/Sdp.dll` |
+| `analyzers/Sdp.SourceGenerator.dll` | `Generator/libs/Sdp.SourceGenerator.dll` |
+
+Generator 도 유니티와 같은 `netstandard2.1` 의 `Sdp.dll` 을 참조합니다. 유니티에 없는 API 로 컴파일되지 않게 하려는 것이라 `net10.0` 폴더는 쓰지 않습니다.
+Sdp 가 쓰는 패키지의 버전이 오르면 `Assets/Sdp/Plugins` 의 의존 dll 과 `Generator.csproj` 의 `PackageReference` 도 함께 맞춥니다.
 
 ## 두 가지 로드 방법
 
