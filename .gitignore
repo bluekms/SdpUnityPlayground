@@ -31,3 +31,6 @@ Generator/obj/
 sysinfo.txt
 *.stackdump
 crashlytics-build.properties
+
+# 플레이어 빌드 결과물
+/BuildVerify/
