@@ -12,15 +12,35 @@ using SdpUnityPlayground.Views;
 
 namespace SdpUnityPlayground.Managers
 {
-    public sealed partial class SchoolStaticData : StaticDataManager<SchoolStaticData.TableSet, SchoolStaticData.ViewSet>
+    public sealed partial class GameStaticData : StaticDataManager<GameStaticData.TableSet, GameStaticData.ViewSet>
     {
         // 원본과 다름: 원본은 기본 생성자. C# 9 에는 클래스의 기본 생성자가 없다.
-        public SchoolStaticData(ILogger logger)
+        public GameStaticData(ILogger logger)
             : base(logger)
         {
         }
 
         public sealed partial record TableSet(
+            ItemTable ItemTable,
+            CurrencyTable CurrencyTable,
+            SkillTable SkillTable,
+            MonsterTable MonsterTable,
+            RewardTable RewardTable,
+            FreeRewardTable FreeRewardTable,
+            PremiumRewardTable PremiumRewardTable,
+            SeasonPassTable SeasonPassTable,
+            SeasonRewardTable SeasonRewardTable,
+            SeasonItemTable SeasonItemTable,
+            SeasonItemTableV2 SeasonItemTableV2,
+            QuestTable QuestTable,
+            StageServerTable StageServerTable,
+            StageClientTable StageClientTable,
+            EventPeriodServerTable EventPeriodServerTable,
+            EventPeriodClientTable EventPeriodClientTable,
+            ShopTable ShopTable,
+            BuffTable BuffTable,
+            DebuffTable DebuffTable,
+            GachaTable GachaTable,
             StudentTable StudentTable,
             ClassRoomTable ClassRoomTable,
             TeacherTable TeacherTable,
@@ -31,7 +51,8 @@ namespace SdpUnityPlayground.Managers
             ClubTable ClubTable,
             BookTable BookTable,
             BookTalkTable BookTalkTable,
-            RecommendationTable RecommendationTable);
+            RecommendationTable RecommendationTable,
+            ElementTable ElementTable);
 
         public sealed partial record ViewSet(
             ReportCardView ReportCardView,
@@ -39,7 +60,7 @@ namespace SdpUnityPlayground.Managers
 
         protected override void Validate(TableSet tableSet)
         {
-            // 원본과 다름: 원본은 여기서 테스트 전용인 Gate?.Hold() 를 부른다. Gate 프로퍼티와 함께 뺐다.
+            // 원본(SchoolStaticData)과 다름: 원본은 여기서 테스트 전용인 Gate?.Hold() 를 부른다. Gate 프로퍼티와 함께 뺐다.
             ValidateHomeroomTeachers(tableSet.ClassRoomTable);
             ValidateSeats(tableSet.StudentTable);
         }

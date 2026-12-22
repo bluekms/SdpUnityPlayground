@@ -12,12 +12,12 @@ using SdpUnityPlayground.Tables;
 
 namespace SdpUnityPlayground.Views
 {
-    public sealed partial class TeacherScheduleView : StaticDataView<SchoolStaticData.TableSet>
+    public sealed partial class TeacherScheduleView : StaticDataView<GameStaticData.TableSet>
     {
         private readonly TeacherTable teachers;
         private readonly MultiIndex<TimetableRecord, TeacherRecord.TeacherId> byTeacher;
 
-        public TeacherScheduleView(SchoolStaticData.TableSet tables)
+        public TeacherScheduleView(GameStaticData.TableSet tables)
             : base(tables)
         {
             teachers = tables.TeacherTable;

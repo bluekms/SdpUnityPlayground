@@ -35,27 +35,22 @@ namespace SdpUnityPlayground
             return viewer;
         }
 
-        public static void Fill(ObjectViewer viewer, RpgStaticData rpg, SchoolStaticData school, ScienceStaticData science)
+        public static void Fill(ObjectViewer viewer, GameStaticData staticData)
         {
-            viewer.AddGroup("Rpg");
-            viewer.AddProperties(rpg.Current);
+            var tables = staticData.Current.Tables;
+            var views = staticData.Current.Views;
 
-            viewer.AddGroup("School");
-            viewer.AddProperties(school.Current.Tables);
+            viewer.AddGroup("Tables");
+            viewer.AddProperties(tables);
 
             // 뷰는 조회 메서드만 있어 프로퍼티로 읽을 것이 없다. 조회한 결과를 모아 올린다.
-            var tables = school.Current.Tables;
-            var views = school.Current.Views;
-            viewer.AddGroup("School Views");
+            viewer.AddGroup("Views");
             viewer.AddEntry(
                 nameof(views.ReportCardView),
                 tables.StudentTable.Records.Select(x => views.ReportCardView.Get(x.Id)).ToList());
             viewer.AddEntry(
                 nameof(views.TeacherScheduleView),
                 tables.TeacherTable.Records.ToDictionary(x => x.Name, x => views.TeacherScheduleView.Get(x.Id)));
-
-            viewer.AddGroup("Science");
-            viewer.AddProperties(science.Current);
         }
     }
 }
