@@ -8,23 +8,38 @@ using UnityEngine.UIElements;
 
 namespace SdpUnityPlayground
 {
-    // 두 씬의 러너가 함께 쓰는 화면 구성이다. 뷰어를 만들고 로드한 세 주제를 올린다.
+    // 두 러너와 Book 이 함께 쓰는 화면 구성이다. 뷰어를 만들고 로드한 GameStaticData 를 올린다.
     public static class ScenarioViewer
     {
+        // 책은 뷰어를 여러 번 연다. 열 때마다 새로 만들면 쌓이므로 한 번 만든 것을 다시 쓴다.
+        private static PanelSettings? settings;
+        private static Font? font;
+
         public static ObjectViewer Create(GameObject owner)
         {
-            var settings = ScriptableObject.CreateInstance<PanelSettings>();
-            settings.themeStyleSheet = Resources.Load<ThemeStyleSheet>("ViewerTheme");
+            if (settings == null)
+            {
+                settings = ScriptableObject.CreateInstance<PanelSettings>();
+                settings.themeStyleSheet = Resources.Load<ThemeStyleSheet>("ViewerTheme");
+            }
 
             var document = owner.AddComponent<UIDocument>();
             document.panelSettings = settings;
 
             var root = document.rootVisualElement;
 
-            var fontPath = Font.GetPathsToOSFonts().FirstOrDefault(x => x.EndsWith("malgun.ttf", StringComparison.OrdinalIgnoreCase));
-            if (fontPath != null)
+            if (font == null)
             {
-                root.style.unityFontDefinition = new StyleFontDefinition(FontDefinition.FromFont(new Font(fontPath)));
+                var fontPath = Font.GetPathsToOSFonts().FirstOrDefault(x => x.EndsWith("malgun.ttf", StringComparison.OrdinalIgnoreCase));
+                if (fontPath != null)
+                {
+                    font = new Font(fontPath);
+                }
+            }
+
+            if (font != null)
+            {
+                root.style.unityFontDefinition = new StyleFontDefinition(FontDefinition.FromFont(font));
             }
 
             root.style.backgroundColor = new Color(0.94f, 0.94f, 0.94f);
