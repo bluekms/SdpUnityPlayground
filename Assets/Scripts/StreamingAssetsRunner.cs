@@ -25,14 +25,10 @@ namespace SdpUnityPlayground
                 // 실제 프로젝트에서는 CSV 를 내려받을 서버 주소로 바꿔야 한다.
                 var csvRootUrl = ToUrl(Application.streamingAssetsPath + "/Csv");
 
-                var rpg = new RpgStaticData(logger);
-                var school = new SchoolStaticData(logger);
-                var science = new ScienceStaticData(logger);
-                await rpg.LoadAsync(fileName => DownloadTextAsync(CsvUrl(csvRootUrl, "Rpg", fileName)));
-                await school.LoadAsync(fileName => DownloadTextAsync(CsvUrl(csvRootUrl, "School", fileName)));
-                await science.LoadAsync(fileName => DownloadTextAsync(CsvUrl(csvRootUrl, "Science", fileName)));
+                var staticData = new GameStaticData(logger);
+                await staticData.LoadAsync(fileName => DownloadTextAsync(csvRootUrl + "/" + Uri.EscapeDataString(fileName)));
 
-                ScenarioViewer.Fill(viewer, rpg, school, science);
+                ScenarioViewer.Fill(viewer, staticData);
 
                 Debug.Log("OK streaming assets static data loaded");
             }
@@ -73,11 +69,6 @@ namespace SdpUnityPlayground
             };
 
             return completion.Task;
-        }
-
-        private static string CsvUrl(string csvRootUrl, string subject, string fileName)
-        {
-            return csvRootUrl + "/" + subject + "/" + Uri.EscapeDataString(fileName);
         }
 
         private static string ToUrl(string path)

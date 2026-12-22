@@ -15,13 +15,13 @@ namespace SdpUnityPlayground.Views
 {
     public sealed record ReportCard(StudentRecord Student, ClassRoomRecord ClassRoom, GradeRecord? Grade);
 
-    public sealed partial class ReportCardView : StaticDataView<SchoolStaticData.TableSet>
+    public sealed partial class ReportCardView : StaticDataView<GameStaticData.TableSet>
     {
         private readonly ClassRoomTable classRooms;
         private readonly UniqueIndex<ReportCard, StudentRecord.StudentId> byStudent;
         private readonly MultiIndex<ReportCard, ClassRoomRecord.ClassRoomId> byClassRoom;
 
-        public ReportCardView(SchoolStaticData.TableSet tables)
+        public ReportCardView(GameStaticData.TableSet tables)
             : base(tables)
         {
             classRooms = tables.ClassRoomTable;
@@ -61,7 +61,7 @@ namespace SdpUnityPlayground.Views
             }
         }
 
-        private static List<ReportCard> Build(SchoolStaticData.TableSet tables)
+        private static List<ReportCard> Build(GameStaticData.TableSet tables)
         {
             var cards = new List<ReportCard>();
             foreach (var student in tables.StudentTable.Records)

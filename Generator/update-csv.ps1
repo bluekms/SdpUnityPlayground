@@ -49,14 +49,15 @@ try {
     }
 
     # 세 주제가 모두 추출된 뒤에만 기존 CSV 를 바꾼다. .meta 는 남겨 GUID 를 유지한다.
+    # GameStaticData 하나가 한 폴더에서 읽으므로 세 주제의 CSV 를 같은 폴더에 모은다.
+    New-Item -ItemType Directory -Force -Path $csvRoot | Out-Null
+    Get-ChildItem -Path $csvRoot -Filter *.csv | Remove-Item
     foreach ($subject in $subjects) {
         $name = $subject.Name
-        $destination = Join-Path $csvRoot $name
-        New-Item -ItemType Directory -Force -Path $destination | Out-Null
-        Get-ChildItem -Path $destination -Filter *.csv | Remove-Item
-        Copy-Item -Path (Join-Path $work "csv\$name\*.csv") -Destination $destination
-        Get-ChildItem -Path $destination -Filter *.csv | ForEach-Object { Write-Host "copied: $name/$($_.Name)" }
+        Copy-Item -Path (Join-Path $work "csv\$name\*.csv") -Destination $csvRoot
     }
+
+    Get-ChildItem -Path $csvRoot -Filter *.csv | ForEach-Object { Write-Host "copied: $($_.Name)" }
 }
 finally {
     if (Test-Path $work) {
